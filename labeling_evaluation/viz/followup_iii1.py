@@ -72,7 +72,12 @@ def rho_both(ctx) -> pd.DataFrame:
                                  "rho 2016-2023": t["rho, 2016-23"], "p 2016-2023": t["p, 2016-23"], "p 2016-2023 (Holm)": t["p, 2016-23 (Holm)"]}))
     t = pd.concat(out, ignore_index=True)
     tp = t[(t["assignees"] == "all assignees") & (t["architecture"] == p2.arch("TR").name)].iloc[0]
-    assert (round(tp["rho 2016-2023"], 3), round(tp["p 2016-2023"], 2)) == III1_TP_LATE, "the all-assignees run does not reproduce III.1"
+    got = (round(tp["rho 2016-2023"], 3), round(tp["p 2016-2023"], 2))
+    from viz import dataset_v1 as _dv1
+    if _dv1.is_v1(ctx.cfg.raw["roots"]["labelled"]):      # corrected dataset: a moved III.1 is a result, not an error
+        if got != III1_TP_LATE: print("III.1 moved on eVTOL_dataset_v1:", got, "thesis", III1_TP_LATE)
+    else:
+        assert got == III1_TP_LATE, "the all-assignees run does not reproduce III.1"
     for c in ("p 2008-2023", "p 2008-2023 (Holm)", "p 2016-2023", "p 2016-2023 (Holm)"):
         t[c] = t[c].astype(float).round(3)
     return t

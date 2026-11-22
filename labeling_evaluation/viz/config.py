@@ -123,6 +123,15 @@ def load(path: Path | str = YAML, strict: bool = True) -> Config:
     """Load labelling_analysis.yaml. ``strict`` raises when any input or root (except the output) is missing."""
     raw = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
     roots = {k: Path(v) for k, v in raw["roots"].items()}
+    # eVTOL_dataset_v1 in its corrected form (ids <patent>_ad<N>, codes TP / TF): read through a mirror in this code's
+    # ids and codes (viz/dataset_v1.py); the thesis as delivered is read as before
+    from viz import dataset_v1 as _dv1
+    if _dv1.is_v1(roots.get("labelled")):
+        src = roots["labelled"]
+        mirror = _dv1.ensure_compat(src, roots["output"])
+        for k in ("labelled", "evtolnews"):
+            if roots.get(k) == src:
+                roots[k] = mirror
     inputs: Dict[str, Path] = {}
     groups: Dict[str, str] = {}
     meta: Dict[str, Dict[str, Any]] = {}
