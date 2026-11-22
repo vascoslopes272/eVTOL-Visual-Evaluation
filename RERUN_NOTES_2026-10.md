@@ -424,3 +424,11 @@ effect common to every PatSeer series. (B64's own interval reads 1.73–2.55 her
 generator stream, seed 42; reproduces 4.14 / 1.09); random = 10 000 full shuffles (seed 42), mean checked within 0.02 of the exact expectation 1.61 / 0.60.
 A·W·T: 95th pct 4, 99th 5, p (share ≥ 4.14) 0.0126, p (whole counts) 0.0579. A·U: 95th 2, 99th 3, p 0.1058 / 0.4447. No .tex or figure changed.
 Backup: `_BACKUPS/PRE_LAST100BAND_LaTeX_v15_20261022`.
+
+
+## Correction after delivery, 2026-11-11 (journal version; nothing in this folder was re-run)
+
+Author ruling: `US2024253779A1_ua1` (Supernal S-A1) architecture ground truth CVT → SLC, same as its duplicate `WO2024151705A1_ua1`.
+Table 2 (Section 4.2.3) becomes: patent text against the public aircraft 88 of 97 (kappa 0.89), drawing label against the patent text 94 of 97 (kappa 0.96);
+drawing label against the public aircraft stays 87 of 97 (kappa 0.87). The change is made only in `eVTOL-dataset-v1` (and its Drive copy);
+`q4_coding_agreement.csv` here still holds the delivered values. Full list of what to change in the text: `eVTOL-dataset-v1/docs/JOURNAL_CORRECTIONS.md`.
