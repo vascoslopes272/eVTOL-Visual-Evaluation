@@ -95,7 +95,7 @@ def publish_ids(folder) -> int:
     """Rename <patent>_ua<N> to <patent>_ad<N> in every text output under ``folder``; returns the files changed."""
     n = 0
     for d, ds, fs in os.walk(folder):
-        ds[:] = [x for x in ds if x != "_dataset_v1_compat"]      # the mirror the code reads keeps the code's ids
+        ds[:] = [x for x in ds if not x.startswith("_dataset_")]      # the mirrors the code reads keep the code's ids
         for f in fs:
             if f.endswith((".csv", ".md", ".json", ".txt")):
                 p = Path(d) / f
