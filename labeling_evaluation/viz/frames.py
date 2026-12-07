@@ -2659,30 +2659,6 @@ def sets_per_unit_brief(cf: pd.DataFrame, windows: List[str], win_short: Dict[st
 EVN_CLASS_NAMES = [("LC", "Lift + Cruise"), ("VT", "Vectored Thrust"), ("WM", "Wingless (Multicopter)"),
                    ("ER", "Electric Rotorcraft"), ("HB", "Hover Bikes / Personal Flying Devices")]
 
-
-def evtolnews_coverage(cfg) -> pd.DataFrame:
-    """How many directory aircraft carry a development year, per directory class: on the list, agreed by both readers,
-    conflict (not ruled), not stated on the page, dated (the agreed ones) and undated, with the dated share.
-
-    Ported from: sm_open.py:evtolnews_coverage"""
-    d = pd.read_csv(cfg.path("evtolnews_dev_years"))
-    basis = {"agreed": "agreed by both readers", "conflict": "conflict, not yet ruled", "not_stated": "not stated on the page"}
-    t = pd.crosstab(d["evtol_class"], d["dev_year_status"]).reindex(index=[c for c, _ in EVN_CLASS_NAMES],
-                                                                    columns=list(basis), fill_value=0)
-    t.columns = [basis[c] for c in t.columns]
-    t.insert(1, "ruled by the author", 0)
-    t = t[["agreed by both readers", "ruled by the author", "conflict, not yet ruled", "not stated on the page"]]
-    t.index = [n for _, n in EVN_CLASS_NAMES]
-    t.loc["all classes"] = t.sum(axis=0)
-    t.insert(0, "aircraft on the list", t.sum(axis=1))
-    dated = t[["agreed by both readers", "ruled by the author"]].sum(axis=1)
-    t["dated (in the panel)"] = dated
-    t["undated (left out)"] = t["aircraft on the list"] - dated
-    t["dated share"] = (dated / t["aircraft on the list"]).round(3)
-    t.index.name = "directory class"
-    return t.reset_index()
-
-
 def ari_f_funding(ds, v: pd.DataFrame, cfg) -> pd.DataFrame:
     """The AAM Reality Index firms that disclose a funding amount (May 2026 release) and file in the corpus: their unique
     aircraft and how many sit in the family F; a ``total`` row carries the plain and the funding-weighted share of F.

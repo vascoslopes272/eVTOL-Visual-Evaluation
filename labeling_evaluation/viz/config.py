@@ -132,6 +132,14 @@ def load(path: Path | str = YAML, strict: bool = True) -> Config:
         for k in ("labelled", "evtolnews"):
             if roots.get(k) == src:
                 roots[k] = mirror
+    # the public eVTOL_dataset (numbered folders): the same, from its own files (viz/dataset_public.py)
+    from viz import dataset_public as _dp
+    if _dp.is_public(roots.get("labelled")):
+        src = roots["labelled"]
+        mirror = _dp.ensure_compat(src, roots["output"])
+        for k in ("labelled", "evtolnews"):
+            if roots.get(k) == src:
+                roots[k] = mirror
     inputs: Dict[str, Path] = {}
     groups: Dict[str, str] = {}
     meta: Dict[str, Dict[str, Any]] = {}
